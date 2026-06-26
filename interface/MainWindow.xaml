@@ -1,0 +1,105 @@
+﻿<Window x:Class="WpfApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Регистрация" 
+        WindowState="Maximized"
+        Background="#F0F0F0">
+
+    <Window.Resources>
+        
+        <Style TargetType="TextBlock" x:Key="BaseTextStyle">
+            <Setter Property="FontSize" Value="30"/>
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Foreground" Value="#333"/>
+        </Style>
+
+       
+        <Style TargetType="TextBlock" x:Key="SideTitleStyle">
+            <Setter Property="FontSize" Value="24"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="0,0,0,15"/>
+        </Style>
+
+       
+        <Style TargetType="TextBlock" x:Key="FioStyle">
+            <Setter Property="FontSize" Value="22"/>
+            <Setter Property="Margin" Value="0,5"/>
+        </Style>
+
+        
+        <Style TargetType="TextBlock" x:Key="SubFioStyle">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="Gray"/>
+            <Setter Property="Margin" Value="0,0,0,15"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+           
+            <ColumnDefinition Width="5*"/>
+           
+            <ColumnDefinition Width="2*"/>
+            
+        </Grid.ColumnDefinitions>
+
+        
+        <Border Grid.Column="0" Background="#E8F0FE" CornerRadius="15" Padding="20">
+            <StackPanel VerticalAlignment="Top">
+                <TextBlock Text="ЛИЧНЫЕ ДАННЫЕ" Style="{StaticResource SideTitleStyle}"/>
+                <TextBlock Text="Иванов Иван Иванович" Style="{StaticResource FioStyle}"/>
+                <TextBlock Text="Студент группы ИС-41" Style="{StaticResource SubFioStyle}"/>
+               
+            </StackPanel>
+        </Border>
+
+        
+        <Border Grid.Column="1" Background="White" CornerRadius="15" Padding="30" Margin="15,0">
+            <StackPanel>
+                <TextBlock Text="РЕГИСТРАЦИЯ ПОЛЬЗОВАТЕЛЯ" FontSize="30" FontWeight="Bold" 
+                           HorizontalAlignment="Center" Margin="0,0,0,30"/>
+
+                
+                <StackPanel Orientation="Horizontal" Margin="0,10">
+                    <TextBlock Text="Логин:" Width="150" FontSize="24" VerticalAlignment="Center"/>
+                    <TextBox x:Name="LoginTextBox" Width="300" FontSize="24" Padding="5"/>
+                </StackPanel>
+
+               
+                <StackPanel Orientation="Horizontal" Margin="0,10">
+                    <TextBlock Text="Должность:" Width="150" FontSize="24" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="PositionComboBox" Width="300" FontSize="24">
+                        <ComboBoxItem Content="Администратор"/>
+                        <ComboBoxItem Content="Уборщик"/>
+                        <ComboBoxItem Content="Сантехник"/>
+                        <ComboBoxItem Content="Водитель"/>
+                        <ComboBoxItem Content="Менеджер"/>
+                    </ComboBox>
+                </StackPanel>
+
+                
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,40,0,0">
+                    <Button x:Name="RegisterButton" Content="Зарегистрировать" 
+                            Width="220" Height="50" FontSize="22" Margin="10"
+                            Background="#FF5AA56C" Foreground="White" 
+                            BorderThickness="0" Cursor="Hand"/>
+                    <Button x:Name="CancelButton" Content="Отменить" 
+                            Width="150" Height="50" FontSize="22" Margin="10"
+                            Background="#FFC85B5B" Foreground="White" 
+                            BorderThickness="0" Cursor="Hand"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        
+        <Border Grid.Column="2" Background="#FFF4E6" CornerRadius="15" Padding="20">
+            <StackPanel VerticalAlignment="Top">
+                <TextBlock Text="ИНФОРМАЦИЯ" Style="{StaticResource SideTitleStyle}"/>
+                <TextBlock Text="• Заполните все поля" FontSize="20" Margin="0,5"/>
+                <TextBlock Text="• Выберите должность" FontSize="20" Margin="0,5"/>
+                <TextBlock Text="• Нажмите Зарегистрировать" FontSize="20" Margin="0,5"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
